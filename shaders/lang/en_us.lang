@@ -1,0 +1,9 @@
+screen.POST_PROCESSING=Post-Processing
+
+option.TONEMAP_METHOD=Tone Mapping
+value.TONEMAP_METHOD.0=Off
+value.TONEMAP_METHOD.1=Reinhard
+value.TONEMAP_METHOD.2=ACES
+
+option.EXPOSURE=Exposure
+option.GAMMA=Gamma
