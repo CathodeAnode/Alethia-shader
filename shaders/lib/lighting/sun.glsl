@@ -1,6 +1,8 @@
 #ifndef ALETHIA_LIB_LIGHTING_SUN_GLSL
 #define ALETHIA_LIB_LIGHTING_SUN_GLSL
 
+#include "/lib/lighting/surface.glsl"
+
 vec3 computeSunLight(Surface s, vec3 sunDir) {
     float ndotl = max(dot(s.normal, sunDir), 0.0);
     float skyMask = smoothstep(0.2, 0.95, s.lightmap.y);
