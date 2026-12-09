@@ -5,10 +5,12 @@
 #include "/lib/lighting/ambient.glsl"
 #include "/lib/lighting/sun.glsl"
 #include "/lib/lighting/blocklight.glsl"
+#include "/lib/lighting/shadows.glsl"
 
-vec3 evaluateLighting(Surface s, vec3 sunDir) {
+vec3 evaluateLighting(Surface s, vec3 viewPos, vec3 sunDir) {
+    float shadow = computeShadows(viewPos);
     vec3 totalLight = computeAmbient(s)
-                    + computeSunLight(s, sunDir)
+                    + computeSunLight(s, sunDir) * shadow
                     + computeBlockLight(s);
     return s.albedo * totalLight;
 }

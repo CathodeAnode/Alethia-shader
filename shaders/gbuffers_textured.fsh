@@ -4,6 +4,7 @@ in vec2 texCoord;
 in vec2 lmCoord;
 in vec4 vertColor;
 in vec3 viewNormal;
+in vec3 viewPos;
 
 uniform sampler2D gtexture;
 uniform float alphaTestRef;
@@ -21,6 +22,6 @@ void main() {
 
     Surface surface = initialSurface(baseColor, viewNormal, lmCoord);
 
-    vec3 litColor = evaluateLighting(surface, normalize(sunPosition));
+    vec3 litColor = evaluateLighting(surface, viewPos, normalize(sunPosition));
     fragColor = vec4(litColor, baseColor.a);
 }
