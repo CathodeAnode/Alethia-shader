@@ -11,8 +11,8 @@ uniform mat4 shadowProjection;
 uniform sampler2D shadowtex0;
 
 float computeShadows(vec3 viewPos) {
-    vec4 playerPos = gbufferModelViewInverse * vec4(viewPos, 1.0);
-    vec4 shadowClip = shadowProjection * (shadowModelView * playerPos);
+    vec4 cameraPos = gbufferModelViewInverse * vec4(viewPos, 1.0);
+    vec4 shadowClip = shadowProjection * (shadowModelView * cameraPos);
     vec3 shadowPos = (shadowClip.xyz / shadowClip.w) * 0.5 + 0.5;
 
     if (shadowPos.x < 0.0 || shadowPos.x > 1.0 ||
