@@ -1,4 +1,5 @@
 screen.POST_PROCESSING=Post-Processing
+screen.SHADOWS=Shadows
 
 option.TONEMAP_METHOD=Tone Mapping
 value.TONEMAP_METHOD.0=Off
@@ -7,3 +8,16 @@ value.TONEMAP_METHOD.2=ACES
 
 option.EXPOSURE=Exposure
 option.GAMMA=Gamma
+
+option.shadowMapResolution=Shadow Resolution
+value.shadowMapResolution.1024=1024x1024
+value.shadowMapResolution.2048=2048x2048
+value.shadowMapResolution.4096=4096x4096
+
+option.shadowDistance=Shadow Distance
+
+option.SHADOW_SAMPLES=Shadow Samples
+option.SHADOW_SOFTNESS=Shadow Softness
+
+option.SHADOW_NORMAL_BIAS=Normal Bias
+option.SHADOW_DEPTH_BIAS=Depth Bias

@@ -8,7 +8,7 @@
 #include "/lib/lighting/surface.glsl"
 
 vec3 evaluateLighting(Surface s, vec3 viewPos, vec3 sunDir) {
-    float shadow = computeShadows(viewPos);
+    float shadow = computeShadows(viewPos, s.normal);
     vec3 totalLight = computeAmbient(s) + computeSunLight(s, sunDir) * shadow + computeBlockLight(s);
     return s.albedo * totalLight;
 }
