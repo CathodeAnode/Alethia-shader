@@ -16,7 +16,6 @@ out vec2 texCoord;
 out vec2 lmCoord;
 out vec4 vertColor;
 out vec3 viewNormal;
-out vec3 viewPos;
 
 void main() {
     texCoord = (textureMatrix * vec4(vaUV0, 0.0, 1.0)).xy;
@@ -24,7 +23,5 @@ void main() {
     vertColor = vaColor;
     viewNormal = normalize(normalMatrix * vaNormal);
 
-    vec4 viewPos4 = modelViewMatrix * vec4(vaPosition + chunkOffset, 1.0);
-    viewPos = viewPos4.xyz;
-    gl_Position = projectionMatrix * viewPos4;
+    gl_Position = projectionMatrix * (modelViewMatrix * vec4(vaPosition + chunkOffset, 1.0));
 }

@@ -4,15 +4,14 @@ in vec2 texCoord;
 in vec2 lmCoord;
 in vec4 vertColor;
 in vec3 viewNormal;
-in vec3 viewPos;
 
 uniform sampler2D gtexture;
 uniform float alphaTestRef;
-uniform vec3 sunPosition;
 
-#include "/lib/lighting.glsl"
-
-layout(location = 0) out vec4 fragColor;
+/* RENDERTARGETS: 0,1,2 */
+layout(location = 0) out vec4 outAlbedo;
+layout(location = 1) out vec4 outNormal;
+layout(location = 2) out vec4 outLightmap;
 
 void main() {
     vec4 baseColor = texture(gtexture, texCoord) * vertColor;
@@ -20,8 +19,7 @@ void main() {
         discard;
     }
 
-    Surface surface = initialSurface(baseColor, viewNormal, lmCoord);
-
-    vec3 litColor = evaluateLighting(surface, viewPos, normalize(sunPosition));
-    fragColor = vec4(litColor, baseColor.a);
+    outAlbedo = baseColor;
+    outNormal = vec4(normalize(viewNormal) * 0.5 + 0.5, 1.0);
+    outLightmap = vec4(clamp(lmCoord, 0.0, 1.0), 0.0, 1.0);
 }
